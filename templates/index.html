@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVersus | Comparador Real & My Processor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131b2c;
+            --border-color: #26334d;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 64px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(11, 15, 25, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            border-color: #475569;
+        }
+
+        .tab-btn.active {
+            color: var(--text-main);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.22));
+            border-color: var(--accent-blue);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 36px 20px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- SELECTORES DESPLEGABLES --- */
+        .selectors-bar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 18px;
+            align-items: end;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .select-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #0b0f19;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: 2px solid var(--accent-blue);
+            border-color: transparent;
+        }
+
+        .vs-pill {
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            align-self: center;
+        }
+
+        /* --- TARJETAS VS --- */
+        .versus-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 26px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .badge-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+        .badge-purple { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
+        .badge-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+
+        .spec-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .spec-list li strong { color: var(--text-main); }
+
+        /* --- TABLA DE COMPARACIÓN --- */
+        .table-wrap {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .win {
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        /* --- MY PROCESSOR --- */
+        .processor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 10px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 14px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .bg-blue { background: var(--accent-blue); }
+        .bg-purple { background: var(--accent-purple); }
+        .bg-green { background: var(--accent-green); }
+
+        .info-banner {
+            margin-top: 18px;
+            padding: 16px 22px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+
+        .info-banner strong { color: var(--text-main); }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        @media (max-width: 820px) {
+            .selectors-bar, .versus-grid { grid-template-columns: 1fr; }
+            .vs-pill { justify-self: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">TechVersus ⚡</div>
+        <div class="nav-tabs" role="tablist">
+            <button class="tab-btn active" id="tab-comparador" data-view="view-comparador">Comparador</button>
+            <button class="tab-btn" id="tab-processor" data-view="view-processor">My Processor</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- VISTA 1: SOLO COMPARADOR -->
+        <section class="view active" id="view-comparador">
+            <div class="hero">
+                <h1>Comparador Versus Dinámico</h1>
+                <p>Selecciona dos procesadores en las listas desplegables para ver sus especificaciones reales y qué opción destaca en cada métrica.</p>
+            </div>
+
+            <h2 class="section-title">⚔️ Selecciona tu duelo</h2>
+
+            <div class="selectors-bar">
+                <div class="select-group">
+                    <label for="select-a">Procesador A</label>
+                    <select id="select-a"></select>
+                </div>
+                <div class="vs-pill">VS</div>
+                <div class="select-group">
+                    <label for="select-b">Procesador B</label>
+                    <select id="select-b"></select>
+                </div>
+            </div>
+
+            <div class="versus-grid">
+                <div class="card" id="card-a"></div>
+                <div class="card" id="card-b"></div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th id="th-a">Procesador A</th>
+                            <th id="th-b">Procesador B</th>
+                            <th>Ventaja técnica</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-comparacion"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VISTA 2: SOLO MY PROCESSOR -->
+        <section class="view" id="view-processor">
+            <div class="hero">
+                <h1>My Processor</h1>
+                <p>Telemetría en tiempo real del equipo que está ejecutando la aplicación (CPU, memoria RAM, disco y sistema).</p>
+            </div>
+
+            <h2 class="section-title">
+                <span class="live-dot"></span> Rendimiento en vivo
+            </h2>
+
+            <div class="processor-grid">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="color:var(--text-muted); font-weight:600;">Uso de CPU</span>
+                        <span class="badge badge-blue" id="cpu-nucleos">-- hilos</span>
+                    </div>
+                    <div class="stat-value" id="cpu-valor">0%</div>
+                    <div class="progress-bg"><div class="progress-fill bg-blue" id="cpu-bar"></div></div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="color:var(--text-muted); font-weight:600;">Memoria RAM</span>
+                        <span class="badge badge-purple" id="ram-detalle">-- / -- GB</span>
+                    </div>
+                    <div class="stat-value" id="ram-valor">0%</div>
+                    <div class="progress-bg"><div class="progress-fill bg-purple" id="ram-bar"></div></div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="color:var(--text-muted); font-weight:600;">Disco principal</span>
+                        <span class="badge badge-green" id="disco-total">-- GB</span>
+                    </div>
+                    <div class="stat-value" id="disco-valor">0%</div>
+                    <div class="progress-bg"><div class="progress-fill bg-green" id="disco-bar"></div></div>
+                </div>
+            </div>
+
+            <div class="info-banner">
+                <div>Sistema: <strong id="sys-os">Cargando...</strong></div>
+                <div>CPU detectada: <strong id="sys-proc">Cargando...</strong></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let catalogo = {};
+        let timerProcessor = null;
+
+        function cambiarVista(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(viewId).classList.add('active');
+            document.querySelector(`.tab-btn[data-view="${viewId}"]`).classList.add('active');
+
+            if (viewId === 'view-processor') {
+                actualizarRendimiento();
+                if (!timerProcessor) {
+                    timerProcessor = setInterval(actualizarRendimiento, 2000);
+                }
+            } else if (timerProcessor) {
+                clearInterval(timerProcessor);
+                timerProcessor = null;
+            }
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => cambiarVista(btn.dataset.view));
+        });
+
+        function renderCard(targetId, proc, badgeClass, etiqueta) {
+            document.getElementById(targetId).innerHTML = `
+                <span class="badge ${badgeClass}">${etiqueta} • ${proc.marca}</span>
+                <h2>${proc.nombre}</h2>
+                <p style="color:var(--text-muted); font-size:0.92rem;">${proc.segmento}</p>
+                <ul class="spec-list">
+                    <li>Núcleos / Hilos <strong>${proc.nucleos} / ${proc.hilos}</strong></li>
+                    <li>Frecuencia Base / Turbo <strong>${proc.frecuencia_base_ghz} / ${proc.frecuencia_turbo_ghz} GHz</strong></li>
+                    <li>Caché L3 <strong>${proc.cache_l3_mb} MB</strong></li>
+                    <li>Consumo base (TDP) <strong>${proc.tdp_w} W</strong></li>
+                    <li>Socket / Plataforma <strong>${proc.socket}</strong></li>
+                </ul>
+            `;
+        }
+
+        function filaComparativa(label, valA, valB, unit, menorEsMejor = false) {
+            let ganador = 'Empate';
+            let clsA = '';
+            let clsB = '';
+
+            if (valA !== valB) {
+                const ganaA = menorEsMejor ? valA < valB : valA > valB;
+                if (ganaA) {
+                    ganador = 'Procesador A';
+                    clsA = 'win';
+                } else {
+                    ganador = 'Procesador B';
+                    clsB = 'win';
+                }
+            }
+
+            return `
+                <tr>
+                    <td><strong>${label}</strong></td>
+                    <td class="${clsA}">${valA} ${unit}</td>
+                    <td class="${clsB}">${valB} ${unit}</td>
+                    <td>${ganador}</td>
+                </tr>
+            `;
+        }
+
+        function actualizarVersus() {
+            const keyA = document.getElementById('select-a').value;
+            const keyB = document.getElementById('select-b').value;
+            const a = catalogo[keyA];
+            const b = catalogo[keyB];
+            if (!a || !b) return;
+
+            renderCard('card-a', a, 'badge-blue', 'Opción A');
+            renderCard('card-b', b, 'badge-purple', 'Opción B');
+
+            document.getElementById('th-a').textContent = a.nombre;
+            document.getElementById('th-b').textContent = b.nombre;
+
+            document.getElementById('tabla-comparacion').innerHTML = [
+                filaComparativa('Núcleos físicos', a.nucleos, b.nucleos, ''),
+                filaComparativa('Hilos', a.hilos, b.hilos, ''),
+                filaComparativa('Frecuencia turbo', a.frecuencia_turbo_ghz, b.frecuencia_turbo_ghz, 'GHz'),
+                filaComparativa('Caché L3', a.cache_l3_mb, b.cache_l3_mb, 'MB'),
+                filaComparativa('Menor consumo (TDP)', a.tdp_w, b.tdp_w, 'W', true)
+            ].join('');
+        }
+
+        async function cargarCatalogo() {
+            const res = await fetch('/api/procesadores');
+            catalogo = await res.json();
+
+            const keys = Object.keys(catalogo);
+            const selA = document.getElementById('select-a');
+            const selB = document.getElementById('select-b');
+
+            keys.forEach((key) => {
+                selA.add(new Option(catalogo[key].nombre, key));
+                selB.add(new Option(catalogo[key].nombre, key));
+            });
+
+            selA.value = keys[0];
+            selB.value = keys[2] || keys[1];
+
+            selA.addEventListener('change', actualizarVersus);
+            selB.addEventListener('change', actualizarVersus);
+            actualizarVersus();
+        }
+
+        async function actualizarRendimiento() {
+            try {
+                const res = await fetch('/api/sistema');
+                const d = await res.json();
+
+                document.getElementById('cpu-valor').textContent = d.cpu + '%';
+                document.getElementById('cpu-bar').style.width = d.cpu + '%';
+                document.getElementById('cpu-nucleos').textContent = d.nucleos + ' hilos';
+
+                document.getElementById('ram-valor').textContent = d.ram_porcentaje + '%';
+                document.getElementById('ram-bar').style.width = d.ram_porcentaje + '%';
+                document.getElementById('ram-detalle').textContent = `${d.ram_usada} / ${d.ram_total} GB`;
+
+                document.getElementById('disco-valor').textContent = d.disco_porcentaje + '%';
+                document.getElementById('disco-bar').style.width = d.disco_porcentaje + '%';
+                document.getElementById('disco-total').textContent = `${d.disco_total} GB`;
+
+                document.getElementById('sys-os').textContent = d.sistema;
+                document.getElementById('sys-proc').textContent = d.procesador;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        cargarCatalogo();
+    </script>
+</body>
+</html>
